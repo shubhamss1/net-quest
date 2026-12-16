@@ -1,0 +1,11 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+const questions = [{n:5,a:"101"},{n:10,a:"1010"},{n:12,a:"1100"},{n:7,a:"111"},{n:15,a:"1111"},{n:9,a:"1001"}];
+export default function BinaryBattle(){
+ const [index,setIndex]=useState(0),[answer,setAnswer]=useState(""),[score,setScore]=useState(0),[checked,setChecked]=useState(false);
+ const q=questions[index%questions.length];
+ function submit(){if(!answer.trim())return;setChecked(true);if(answer.trim()===q.a)setScore(s=>s+10)}
+ function next(){setIndex(i=>i+1);setAnswer("");setChecked(false)}
+ return <main className="site-bg"><div className="container"><header className="navbar"><Link className="brand" href="/">NET<span style={{color:"#d98c9a"}}>QUEST</span></Link><Link className="nav-cta" href="/games">← All games</Link></header><section className="page-head"><div className="eyebrow">🔢 BEGINNER · BINARY BATTLE</div><h1>Think in <span style={{color:"#d98291"}}>0s and 1s.</span></h1><p>Convert the decimal number into binary. Take your time and learn as you play.</p></section><div className="game-layout"><section className="panel"><div className="muted">QUESTION {index+1}</div><div className="question">Convert decimal <span style={{color:"#c77988"}}>{q.n}</span> to binary</div><label htmlFor="binary-answer">Your binary answer</label><input id="binary-answer" value={answer} onChange={e=>setAnswer(e.target.value.replace(/[^01]/g,""))} placeholder="Example: 1010" className="answer" style={{display:"block",width:"100%",margin:"10px 0 16px",fontSize:20}} disabled={checked}/>{!checked?<button className="btn btn-primary" onClick={submit}>Check answer →</button>:<><div className="feedback">{answer===q.a?"✨ Correct! Great work.":"Not quite. The correct answer is "+q.a+"."}</div><button className="btn btn-primary" style={{marginTop:16}} onClick={next}>Next question →</button></>}</section><aside className="panel"><div className="stat"><span className="muted">YOUR SCORE</span><strong>{score} XP</strong></div><div className="stat"><span className="muted">QUESTIONS ANSWERED</span><strong>{index+(checked?1:0)}</strong></div><p className="muted" style={{lineHeight:1.6,fontSize:13}}>Tip: Divide by 2 repeatedly and read the remainders from bottom to top.</p></aside></div></div></main>
+}
